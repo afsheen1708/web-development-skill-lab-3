@@ -111,6 +111,18 @@ In a second terminal:
 FIRESTORE_EMULATOR_HOST="127.0.0.1:8085" node --test firestore.test.js
 ```
 
+## Web App (Vercel-Ready)
+
+A matching **React + Vite + Tailwind CSS** web edition lives in **`web/`** (with `web/vercel.json`, `web/.env.example`, and `web/README.md`).
+
+To run locally:
+```bash
+npm --prefix web install
+npm --prefix web run dev
+```
+
+To deploy on **Vercel**, import this repository in Vercel and set **Root Directory** to **`web`**.
+
 ## Notes
 
 - All user-editable inputs are trimmed, blank-checked, and length-bounded before persistence.
