@@ -1,0 +1,6 @@
+{
+  "name": "CampusBuddy",
+  "description": "Playful, interactive freshers' campus guide bot with AI Q&A, indoor/outdoor map, onboarding checklists, timetable, clubs, and SOS safety hub.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

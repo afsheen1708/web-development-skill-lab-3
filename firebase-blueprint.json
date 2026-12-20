@@ -1,0 +1,151 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Fresher or coordinator profile storing academic branch, section, residence status, and role.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the user." },
+        "displayName": { "type": "string", "description": "Display name of the student or admin." },
+        "branch": { "type": "string", "enum": ["CSE", "ECE", "MECH", "AI_DS", "CIVIL"] },
+        "section": { "type": "string", "enum": ["A", "B", "C"] },
+        "residenceType": { "type": "string", "enum": ["HOSTELER", "DAY_SCHOLAR"] },
+        "role": { "type": "string", "enum": ["GUEST", "STUDENT", "ADMIN"] },
+        "verifiedStudent": { "type": "boolean", "description": "Whether student verified their roll/branch." },
+        "rollNumber": { "type": "string", "description": "Optional university roll number." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "displayName", "branch", "section", "residenceType", "role", "verifiedStudent", "createdAt", "updatedAt"]
+    },
+    "ChecklistProgress": {
+      "title": "ChecklistProgress",
+      "description": "User-specific fresher onboarding document and induction checklist item.",
+      "type": "object",
+      "properties": {
+        "itemKey": { "type": "string", "description": "Unique checklist key." },
+        "title": { "type": "string", "description": "Checklist item title." },
+        "category": { "type": "string", "enum": ["ADMISSION", "TECH", "HOSTEL", "ACADEMIC"] },
+        "completed": { "type": "boolean", "description": "Completion toggle state." },
+        "notes": { "type": "string", "description": "Optional personal reminder note." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["itemKey", "title", "category", "completed", "updatedAt"]
+    },
+    "ChatMessageRecord": {
+      "title": "ChatMessageRecord",
+      "description": "Persisted conversational turn in the fresher's CampusBot session.",
+      "type": "object",
+      "properties": {
+        "sender": { "type": "string", "enum": ["USER", "BOT"] },
+        "text": { "type": "string", "description": "Message body." },
+        "quickTag": { "type": "string", "description": "Optional quick-reply action tag." },
+        "escalated": { "type": "boolean", "description": "Whether escalated to mentor/admin." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." }
+      },
+      "required": ["sender", "text", "escalated", "createdAt"]
+    },
+    "LostFoundPost": {
+      "title": "LostFoundPost",
+      "description": "Campus Lost & Found board item with optional photo thumbnail and location.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string", "description": "UID of posting user." },
+        "authorName": { "type": "string", "description": "Display name of posting user." },
+        "title": { "type": "string", "description": "Item title." },
+        "description": { "type": "string", "description": "Item details." },
+        "location": { "type": "string", "description": "Where item was lost or found." },
+        "postType": { "type": "string", "enum": ["LOST", "FOUND"] },
+        "status": { "type": "string", "enum": ["OPEN", "RESOLVED"] },
+        "contactHint": { "type": "string", "description": "Safe pickup/desk instructions." },
+        "visibility": { "type": "string", "enum": ["CAMPUS"] },
+        "photoData": { "type": "string", "description": "Optional compressed base64 JPEG thumbnail." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "title", "description", "location", "postType", "status", "contactHint", "visibility", "createdAt", "updatedAt"]
+    },
+    "CampusAnnouncement": {
+      "title": "CampusAnnouncement",
+      "description": "Live event or announcement published by campus coordinators.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "category": { "type": "string", "enum": ["EVENT", "EXAM", "BUS", "CLUB", "URGENT"] },
+        "targetAudience": { "type": "string", "enum": ["ALL", "HOSTELER", "DAY_SCHOLAR"] },
+        "visibility": { "type": "string", "enum": ["CAMPUS"] },
+        "venue": { "type": "string" },
+        "eventTime": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "title", "body", "category", "targetAudience", "visibility", "createdAt", "updatedAt"]
+    },
+    "ClubInterest": {
+      "title": "ClubInterest",
+      "description": "Verified student recruitment interest form for a campus club or society.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "clubId": { "type": "string" },
+        "clubName": { "type": "string" },
+        "studentName": { "type": "string" },
+        "branch": { "type": "string" },
+        "whyJoin": { "type": "string" },
+        "status": { "type": "string", "enum": ["SUBMITTED", "SHORTLISTED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "clubId", "clubName", "studentName", "branch", "whyJoin", "status", "createdAt", "updatedAt"]
+    },
+    "UnansweredBotQuery": {
+      "title": "UnansweredBotQuery",
+      "description": "Escalated or unanswered bot query logged for coordinator review and analytics.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "question": { "type": "string" },
+        "branch": { "type": "string" },
+        "residenceType": { "type": "string" },
+        "escalationChannel": { "type": "string", "enum": ["MENTOR_TICKET", "UNANSWERED", "FEEDBACK"] },
+        "status": { "type": "string", "enum": ["OPEN", "ANSWERED"] },
+        "adminReply": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "question", "branch", "residenceType", "escalationChannel", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user profile and academic context."
+    },
+    "/users/{userId}/checklist/{itemId}": {
+      "schema": { "$ref": "#/entities/ChecklistProgress" },
+      "description": "Personal onboarding checklist progress items."
+    },
+    "/users/{userId}/chat_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessageRecord" },
+      "description": "Personal AI chatbot conversation turns."
+    },
+    "/lost_found/{postId}": {
+      "schema": { "$ref": "#/entities/LostFoundPost" },
+      "description": "Campus Lost & Found board posts."
+    },
+    "/announcements/{noticeId}": {
+      "schema": { "$ref": "#/entities/CampusAnnouncement" },
+      "description": "Live campus announcements and events."
+    },
+    "/club_interests/{interestId}": {
+      "schema": { "$ref": "#/entities/ClubInterest" },
+      "description": "Student club recruitment interest submissions."
+    },
+    "/bot_queries/{queryId}": {
+      "schema": { "$ref": "#/entities/UnansweredBotQuery" },
+      "description": "Escalated mentor tickets and unanswered bot queries for coordinator analytics."
+    }
+  }
+}
